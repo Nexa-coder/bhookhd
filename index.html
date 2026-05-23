@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhookhd – Order Food Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">Bhookhd<span>.</span></div>
+  <div class="location-btn">📍 Ambala city, HR</div>
+  <div class="search-bar">
+    <svg width="15" height="15" fill="none" stroke="#A07050" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="Search for biryani, pizza...">
+  </div>
+  <div class="nav-links">
+    <div class="nav-link" onclick="showPage('home')">🏠 Home</div>
+    <div class="nav-link" onclick="showPage('menu')">🍽️ Menu</div>
+    <div class="nav-link" onclick="showPage('offers')">🎁 Offers</div>
+    <div class="nav-link" onclick="showPage('track')">📍 Track</div>
+    <div class="nav-link" onclick="alert('Login feature coming soon!')">👤 Login</div>
+  </div>
+  <button class="cart-btn" onclick="showPage('cart')">
+    🛒 Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-tag">🔥 Fast Delivery in 30 mins</div>
+    <h1>Bhookh Lagi?<br><span>Bhookhd</span> pe Aao!</h1>
+    <p>Order from 500+ restaurants · Fresh food · Zero delivery fee on first order</p>
+    <div class="hero-search">
+      <input type="text" placeholder="Biryani, Pizza, Momos...">
+      <button onclick="showPage('menu')">Search 🔍</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>500+</strong><span>Restaurants</span></div>
+      <div class="hero-stat"><strong>30 min</strong><span>Avg Delivery</span></div>
+      <div class="hero-stat"><strong>50K+</strong><span>Happy Users</span></div>
+      <div class="hero-stat"><strong>4.8 ⭐</strong><span>Rating</span></div>
+    </div>
+  </div>
+
+  <!-- Offer Banners -->
+  <div style="padding:1.5rem 2rem 0.75rem;"><div class="section-title">🎉 Today's Deals</div></div>
+  <div class="offers-strip">
+    <div class="offer-card">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80" alt="Pizza offer">
+      <div class="offer-overlay"><strong>50% OFF up to ₹100</strong><span>On your first order</span><span class="offer-code">BHOOKH50</span></div>
+    </div>
+    <div class="offer-card">
+      <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&q=80" alt="Biryani offer">
+      <div class="offer-overlay"><strong>FREE Delivery</strong><span>First 3 orders · No min</span><span class="offer-code">FREEDEL</span></div>
+    </div>
+    <div class="offer-card">
+      <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80" alt="Drinks offer">
+      <div class="offer-overlay"><strong>Free Drink Worth ₹99</strong><span>On orders above ₹299</span><span class="offer-code">DRINK99</span></div>
+    </div>
+    <div class="offer-card">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Burger offer">
+      <div class="offer-overlay"><strong>30% OFF Weekends</strong><span>Friday – Sunday only</span><span class="offer-code">WEEKEND30</span></div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="section">
+    <div class="section-header"><div class="section-title">🍴 What's your craving?</div></div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+
+  <!-- Popular -->
+  <div class="section" style="padding-top:0">
+    <div class="section-header">
+      <div class="section-title">🔥 Popular Right Now</div>
+      <span class="see-all" onclick="showPage('menu')">See all →</span>
+    </div>
+    <div class="food-grid" id="homeFoodGrid"></div>
+  </div>
+
+  <!-- Drinks -->
+  <div style="background:var(--bg2);padding:2rem;margin:0 0 0;">
+    <div class="section-header">
+      <div class="section-title">🥤 Refreshing Drinks</div>
+      <span class="see-all" onclick="showPage('menu')">See all →</span>
+    </div>
+    <div class="drink-grid" id="homeDrinksGrid"></div>
+  </div>
+</div>
+
+<!-- MENU -->
+<div id="page-menu" class="page">
+  <div style="background:var(--orange-pale);padding:1.5rem 2rem 0.75rem;">
+    <h2 style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:var(--dark)">Full Menu 🍽️</h2>
+    <p style="font-size:0.85rem;color:var(--muted);margin-top:4px">500+ dishes · Fresh from top restaurants</p>
+  </div>
+  <div class="filter-row">
+    <div class="filter-chip active" onclick="filterChip(this,'all')">All</div>
+    <div class="filter-chip" onclick="filterChip(this,'veg')">🟢 Veg Only</div>
+    <div class="filter-chip" onclick="filterChip(this,'nonveg')">🔴 Non-Veg</div>
+    <div class="filter-chip" onclick="filterChip(this,'bestseller')">⭐ Bestseller</div>
+    <div class="filter-chip" onclick="filterChip(this,'under150')">Under ₹150</div>
+    <div class="filter-chip" onclick="filterChip(this,'drinks')">🥤 Drinks</div>
+    <div class="filter-chip" onclick="filterChip(this,'biryani')">🍛 Biryani</div>
+    <div class="filter-chip" onclick="filterChip(this,'pizza')">🍕 Pizza</div>
+    <div class="filter-chip" onclick="filterChip(this,'burger')">🍔 Burger</div>
+    <div class="filter-chip" onclick="filterChip(this,'dessert')">🍨 Desserts</div>
+  </div>
+  <div class="section"><div class="food-grid" id="menuFoodGrid"></div></div>
+</div>
+
+<!-- OFFERS PAGE -->
+<div id="page-offers" class="page">
+  <div style="padding:2rem;">
+    <h2 style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:1.5rem">🎁 Offers & Coupons</h2>
+    <div style="display:grid;gap:14px" id="offersGrid"></div>
+  </div>
+</div>
+
+<!-- TRACK -->
+<div id="page-track" class="page">
+  <div style="text-align:center;padding:3rem 2rem">
+    <div style="font-size:4rem;margin-bottom:1rem">🛵</div>
+    <h2 style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:0.5rem">Track Your Order</h2>
+    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1.5rem">No active orders. Place an order first!</p>
+    <button class="checkout-btn" style="max-width:280px;margin:0 auto;display:block" onclick="showPage('menu')">Order Now 🍽️</button>
+  </div>
+</div>
+
+<!-- CART -->
+<div id="page-cart" class="page">
+  <div class="cart-section">
+    <div class="cart-title">🛒 Your Cart</div>
+    <div id="cartContent"></div>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div id="page-payment" class="page">
+  <div class="payment-section">
+    <div class="pay-title">💳 Choose Payment</div>
+    <div class="pay-methods">
+      <div class="pay-method selected" onclick="selectPayment(this,'upi')">
+        <div class="pay-method-icon">📱</div>
+        <div><div class="pay-method-label">UPI</div><div class="pay-method-sub">GPay · PhonePe · Paytm</div></div>
+      </div>
+      <div class="pay-method" onclick="selectPayment(this,'card')">
+        <div class="pay-method-icon">💳</div>
+        <div><div class="pay-method-label">Card</div><div class="pay-method-sub">Debit / Credit</div></div>
+      </div>
+      <div class="pay-method" onclick="selectPayment(this,'wallet')">
+        <div class="pay-method-icon">👝</div>
+        <div><div class="pay-method-label">Wallet</div><div class="pay-method-sub">Paytm · Mobikwik</div></div>
+      </div>
+      <div class="pay-method" onclick="selectPayment(this,'cod')">
+        <div class="pay-method-icon">💵</div>
+        <div><div class="pay-method-label">Cash on Delivery</div><div class="pay-method-sub">Pay at door</div></div>
+      </div>
+      <div class="pay-method" onclick="selectPayment(this,'netbank')">
+        <div class="pay-method-icon">🏦</div>
+        <div><div class="pay-method-label">Net Banking</div><div class="pay-method-sub">All major banks</div></div>
+      </div>
+      <div class="pay-method" onclick="selectPayment(this,'emi')">
+        <div class="pay-method-icon">📋</div>
+        <div><div class="pay-method-label">EMI</div><div class="pay-method-sub">No-cost EMI available</div></div>
+      </div>
+    </div>
+    <div class="pay-form" id="payForm">
+      <label class="form-label">UPI ID</label>
+      <input class="form-input" placeholder="yourname@upi" type="text">
+      <label class="form-label">Mobile Number</label>
+      <input class="form-input" placeholder="10-digit number" type="tel">
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:1rem">
+      <div class="cart-row"><span>Order total</span><span id="payTotal">₹0</span></div>
+      <div class="cart-row"><span>Delivery fee</span><span style="color:var(--green)">FREE</span></div>
+      <div class="cart-row"><span>Taxes (5%)</span><span id="payTax">₹0</span></div>
+      <div class="cart-row total"><span>Grand Total</span><span id="payGrand">₹0</span></div>
+    </div>
+    <button class="pay-btn" onclick="placeOrder()">🔒 Pay & Place Order</button>
+    <div class="secure-note">🔒 100% secure · SSL encrypted · Powered by Razorpay</div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div id="page-success" class="page">
+  <div class="success-section">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Order Placed!</div>
+    <p style="color:var(--muted);margin-top:0.5rem">Order #BH<span id="orderId"></span> confirmed</p>
+    <div class="tracking-card">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--dark);margin-bottom:4px">Live Tracking 📍</div>
+      <div style="font-size:0.8rem;color:var(--muted)">Estimated: <strong style="color:var(--orange)">25–35 mins</strong></div>
+      <div class="track-steps">
+        <div class="track-step"><div class="track-dot done">✅</div><div><div style="font-size:0.88rem;font-weight:500">Order Confirmed</div><div style="font-size:0.74rem;color:var(--muted)">Just now</div></div></div>
+        <div class="track-step"><div class="track-dot active">👨‍🍳</div><div><div style="font-size:0.88rem;font-weight:500">Restaurant Preparing</div><div style="font-size:0.74rem;color:var(--muted)">~10 mins</div></div></div>
+        <div class="track-step"><div class="track-dot pending">🛵</div><div><div style="font-size:0.88rem;font-weight:500;color:var(--muted)">Out for Delivery</div><div style="font-size:0.74rem;color:var(--muted)">~20 mins</div></div></div>
+        <div class="track-step"><div class="track-dot pending">🏠</div><div><div style="font-size:0.88rem;font-weight:500;color:var(--muted)">Delivered</div><div style="font-size:0.74rem;color:var(--muted)">~35 mins</div></div></div>
+      </div>
+    </div>
+    <button class="back-home" onclick="resetAndGoHome()">Back to Home 🏠</button>
+  </div>
+</div>
+
+<footer id="mainFooter">
+  <strong>Bhookhd.</strong> – Order food online from top restaurants<br>
+  <span style="margin-top:6px;display:block">© 2025 Bhookhd · Made with ❤️ for food lovers · Panchkula, Haryana</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
